@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girls Power - Delícias Especiais</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h1>Girls Power - Delícias Especiais</h1>
+        <button class="cart-icon" onclick="toggleCart()" aria-label="Abrir carrinho de compras">
+            🛒 <span class="cart-count">0</span>
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h2>FEIRA DAS PROFISSÕES 2025</h2>
+        </section>
+
+        <section class="products-section">
+            <h3>Nossos Deliciosos Produtos</h3>
+            <p class="subtitle">Descubra sabores únicos e especiais feitos com muito carinho para você!</p>
+
+            <div class="products-container">
+
+                <!-- Produto 1 - BRIGADEIRÃO -->
+                <div class="product-card" data-product="brigadeirao">
+                    <div class="product-image">
+                        <img src="Brigadeiro.jpg" alt="Imagem de Brigadeirão" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder brigadeirao" style="display: none;">
+                            Brigadeirão
+                        </div>
+                    </div>
+                    <h4>Brigadeirão</h4>
+                    <p class="product-description">
+                        Delicioso brigadeirão caseiro, cremoso e com um sabor intensamente chocolate.
+                        A sobremesa perfeita para os amantes de chocolate!
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 3,00</span>
+                        <button class="add-to-cart" onclick="addToCart('Brigadeirão', 3.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 2 -->
+                <div class="product-card" data-product="mini-pizza">
+                    <div class="product-image">
+                        <img src="https://acarnequeomundoprefere.com.br/uploads/media/image/33-11-24.png"
+                            alt="Imagem de Mini Pizza" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder pizza" style="display: none;">
+                            Mini Pizza
+                        </div>
+                    </div>
+                    <h4>Mini Pizza</h4>
+                    <p class="product-description">
+                        Mini pizza artesanal com massa crocante, molho especial, queijo derretido e ingredientes
+                        frescos.
+                        Ideal para um lanche rápido e saboroso.
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 6,00</span>
+                        <button class="add-to-cart" onclick="addToCart('Mini Pizza', 6.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 3 - CREMOZINHO -->
+                <div class="product-card" data-product="cremozinho">
+                    <div class="product-image">
+                        <img src="cremozinho.jpeg" alt="Imagem de Cremozinho" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder cremozinho" style="display: none;">
+                            Cremozinho
+                        </div>
+                    </div>
+                    <h4>Cremozinho</h4>
+                    <p class="product-description">
+                        Tradicional cremozinho de leite condensado, uma sobremesa leve e deliciosa que derrete na boca.
+                        Perfeito para refrescar o paladar!
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 2,00</span>
+                        <button class="add-to-cart" onclick="addToCart('Cremozinho', 2.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 4 - SUCO DE CAJÁ -->
+                <div class="product-card" data-product="suco-caja">
+                    <div class="product-image">
+                        <img src="caja.jpg" alt="Imagem de Suco de Cajá" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder caja" style="display: none;">
+                            Suco de Cajá
+                        </div>
+                    </div>
+                    <h4>Suco de Cajá</h4>
+                    <p class="product-description">
+                        Refrescante suco de cajá natural, com aquele sabor tropical que só a fruta da região tem.
+                        Uma explosão de sabor!
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 3,00</span>
+                        <button class="add-to-cart" onclick="addToCart('Suco de Cajá', 3.00)">Adicionar</button>
+                    </div>
+                </div>
+
+                <!-- Produto 5 - SUCO DE MARACUJÁ -->
+                <div class="product-card" data-product="suco-maracuja">
+                    <div class="product-image">
+                        <img src="maracuja.jpg" alt="Imagem de Suco de Maracujá" class="product-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="image-placeholder maracuja" style="display: none;">
+                            Suco de Maracujá
+                        </div>
+                    </div>
+                    <h4>Suco de Maracujá</h4>
+                    <p class="product-description">
+                        Delicioso suco de maracujá natural, com aquele sabor azedinho que só o maracujá tem.
+                        Refrescante e perfeito para o calor!
+                    </p>
+                    <div class="product-footer">
+                        <span class="price">R$ 4,00</span>
+                        <button class="add-to-cart" onclick="addToCart('Suco de Maracujá', 4.00)">Adicionar</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Carrinho de Compras -->
+    <div class="cart-modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle"
+        style="display: none;">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3 id="cartTitle">🛒 Carrinho de Compras</h3>
+                <button class="close" onclick="toggleCart()" aria-label="Fechar carrinho">&times;</button>
+            </div>
+
+            <div class="cart-items" id="cartItems">
+                <!-- Itens do carrinho serão adicionados aqui via JavaScript -->
+            </div>
+
+            <div class="cart-total">
+                <strong>Total: R$ <span id="cartTotal">0.00</span></strong>
+            </div>
+
+            <div class="payment-section">
+                <h4>Forma de Pagamento:</h4>
+                <div class="payment-options">
+                    <label>
+                        <input type="radio" name="payment" value="pix" onchange="showPaymentDetails()"> Pix
+                    </label>
+                    <label>
+                        <input type="radio" name="payment" value="cash" onchange="showPaymentDetails()"> Dinheiro
+                    </label>
+                </div>
+
+                <div id="paymentDetails" class="payment-details" style="display: none;">
+                    <!-- Detalhes do pagamento (ex: chave Pix ou troco) aparecem aqui via JavaScript -->
+                </div>
+            </div>
+
+            <button class="finalize-order" onclick="finalizeOrder()">Finalizar Pedido</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <noscript>
+        <p style="color: red; text-align: center;">Este site precisa de JavaScript para funcionar corretamente.</p>
+    </noscript>
+</body>
+
+</html>
